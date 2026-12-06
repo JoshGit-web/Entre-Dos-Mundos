@@ -1,0 +1,106 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b32">
+  <title>Entre Dos Cielos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="game-shell">
+
+    <header class="topbar">
+      <div class="brand">✦ ENTRE DOS CIELOS</div>
+
+      <div class="hud">
+        <span id="star-counter">☆ 0 / 5</span>
+        <button id="pause-button" aria-label="Pausar">Ⅱ</button>
+      </div>
+    </header>
+
+    <section id="screen-wrap">
+
+      <canvas
+        id="game"
+        width="480"
+        height="270"
+        aria-label="Videojuego Entre Dos Cielos">
+      </canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="panel">
+
+          <p class="eyebrow">UNA AVENTURA PARA TOTO</p>
+
+          <h1>
+            Entre Dos<br>
+            <em>Cielos</em>
+          </h1>
+
+          <p class="intro">
+            Hay caminos que parecen pequeños,
+            pero guardan mundos enteros.
+          </p>
+
+          <button id="start-button" class="primary">
+            Comenzar aventura <span>→</span>
+          </button>
+
+          <p class="small">
+            Explora, salta y presta atención a los rincones.
+          </p>
+
+        </div>
+      </div>
+
+      <div id="message" class="message hidden"></div>
+
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel compact">
+
+          <p class="eyebrow">UN MOMENTO</p>
+
+          <h2>La noche puede esperar.</h2>
+
+          <button id="resume-button" class="primary">
+            Continuar
+          </button>
+
+          <button id="restart-button" class="secondary">
+            Volver al inicio
+          </button>
+
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="controls-hint">
+      <span>← → moverse</span>
+      <span>ESPACIO / ↑ saltar</span>
+      <span>E interactuar</span>
+    </footer>
+
+    <div class="touch-controls">
+
+      <div class="move-pad">
+        <button data-control="left">◀</button>
+        <button data-control="right">▶</button>
+      </div>
+
+      <div class="action-pad">
+        <button data-control="interact">E</button>
+        <button data-control="jump">↑</button>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script src="game.js"></script>
+
+</body>
+</html>
