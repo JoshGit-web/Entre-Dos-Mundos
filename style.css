@@ -1,0 +1,289 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --ink: #e8edf5;
+  --muted: #a6b2c5;
+  --line: #31415c;
+  --panel: #15233b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #0a1222;
+  color: var(--ink);
+  font-family: Manrope, system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+#game-shell {
+  width: min(100%, 1000px);
+  border: 1px solid #293955;
+  background: #101b30;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px #0008;
+}
+
+.topbar {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background: #111e34;
+  border-bottom: 1px solid #293955;
+}
+
+.brand {
+  font: 500 12px 'DM Mono', monospace;
+  letter-spacing: .16em;
+  color: #c7d5e8;
+}
+
+.hud {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font: 12px 'DM Mono', monospace;
+  color: #d7e4f3;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+#pause-button {
+  background: #233550;
+  border: 1px solid #415575;
+  color: white;
+  border-radius: 8px;
+  width: 34px;
+  height: 30px;
+}
+
+#screen-wrap {
+  position: relative;
+  background: #111d35;
+  line-height: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(90deg, #0a1426df, #0c1830a8),
+    radial-gradient(
+      ellipse at 70% 35%,
+      #344c73aa,
+      transparent 60%
+    );
+  line-height: 1.4;
+}
+
+.panel {
+  width: min(82%, 430px);
+  padding: 26px 30px;
+  background: #101d33ef;
+  border: 1px solid #52668166;
+  border-radius: 15px;
+  box-shadow: 0 16px 50px #0006;
+}
+
+.panel.compact {
+  width: min(82%, 360px);
+  text-align: center;
+}
+
+.eyebrow {
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: .2em;
+  color: #a9c6d1;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: clamp(34px, 7vw, 62px);
+  line-height: .95;
+  letter-spacing: -.06em;
+  margin: 0 0 15px;
+}
+
+h1 em {
+  font-style: normal;
+  color: #a8c6c1;
+}
+
+h2 {
+  font-size: 24px;
+  line-height: 1.1;
+  margin: 8px 0 18px;
+}
+
+.intro {
+  max-width: 310px;
+  color: #c1cddd;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0 0 22px;
+}
+
+.primary,
+.secondary {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 16px;
+  font-weight: 800;
+}
+
+.primary {
+  background: #b6d0c6;
+  color: #132638;
+}
+
+.primary span {
+  padding-left: 15px;
+}
+
+.secondary {
+  background: #263852;
+  color: #dce8f3;
+  margin-left: 6px;
+}
+
+.small {
+  font: 10px 'DM Mono', monospace;
+  color: #9aaec4;
+  margin: 16px 0 0;
+}
+
+.message {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  max-width: 85%;
+  padding: 11px 16px;
+  background: #101d33ed;
+  border: 1px solid #79969c;
+  border-radius: 9px;
+  color: #e6f0ed;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.45;
+  box-shadow: 0 8px 25px #0006;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.controls-hint {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 12px 10px;
+  color: #92a5bd;
+  font: 10px 'DM Mono', monospace;
+  border-top: 1px solid #293955;
+}
+
+.touch-controls {
+  display: none;
+  justify-content: space-between;
+  padding: 12px 18px 16px;
+  background: #101b30;
+}
+
+.touch-controls button {
+  width: 54px;
+  height: 48px;
+  border: 1px solid #4b607d;
+  background: #20324c;
+  color: #edf4fa;
+  border-radius: 12px;
+  font-size: 19px;
+  touch-action: none;
+}
+
+.move-pad,
+.action-pad {
+  display: flex;
+  gap: 9px;
+}
+
+.action-pad button:first-child {
+  font-size: 14px;
+}
+
+@media (max-width: 700px) {
+
+  body {
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  #game-shell {
+    width: 100%;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .topbar {
+    height: 48px;
+    padding: 0 12px;
+  }
+
+  .brand {
+    font-size: 10px;
+  }
+
+  .controls-hint {
+    font-size: 9px;
+    gap: 10px;
+  }
+
+  .touch-controls {
+    display: flex;
+  }
+
+  .panel {
+    padding: 18px 20px;
+  }
+
+  .intro {
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+
+  .primary {
+    padding: 10px 12px;
+  }
+}
